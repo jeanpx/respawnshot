@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respawn Strike 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-BUVvnteA.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B9g7DfLY.css">
+</head>
+<body class="boot-flow">
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-backdrop"></div>
+      <div class="loading-sunburst"></div>
+      <div class="loading-cloud cloud-a"></div>
+      <div class="loading-cloud cloud-b"></div>
+      <div class="loading-cloud cloud-c"></div>
+
+      <div class="loading-logo-top">
+        <span class="logo-top-small">THE LAST</span>
+        <span class="logo-top-main">RESPAWN</span>
+      </div>
+
+      <div class="loading-hero">
+        <div class="loading-hair hair-back"></div>
+        <div class="loading-shoulder"></div>
+        <div class="loading-neck"></div>
+        <div class="loading-head"></div>
+        <div class="loading-hair hair-front"></div>
+        <div class="loading-brow brow-left"></div>
+        <div class="loading-brow brow-right"></div>
+        <div class="loading-eye eye-left"></div>
+        <div class="loading-eye eye-right"></div>
+        <div class="loading-smirk"></div>
+        <div class="loading-beard beard-left"></div>
+        <div class="loading-beard beard-right"></div>
+        <div class="loading-collar"></div>
+        <div class="loading-hand"></div>
+        <div class="loading-cloth"></div>
+      </div>
+
+      <div class="loading-logo-bottom">
+        <span class="logo-bottom-small">THE</span>
+        <span class="logo-bottom-main">RESPAWNABLES</span>
+      </div>
+
+      <div class="loading-runner">🏃</div>
+
+      <div class="loading-progress-wrap">
+        <div class="loading-progress-frame">
+          <div id="loadingFill" class="loading-progress-fill"></div>
+        </div>
+        <div class="loading-progress-meta">
+          <span id="loadingLabel">Inicializando escena...</span>
+          <span id="loadingPercent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="splashScreen" class="splash-screen is-hidden" role="button" tabindex="0" aria-label="Entrar al lobby">
+      <div class="splash-vignette"></div>
+      <div class="splash-logo">
+        <span class="splash-logo-the">THE</span>
+        <span class="splash-logo-main">RESPAWNABLES</span>
+      </div>
+      <div class="splash-card">
+        <div class="splash-f">f</div>
+        <div class="splash-copy">
+          <div>Enlaza tu cuenta para jugar</div>
+          <div>con tus amigos. <span class="splash-gold">+5 oro</span></div>
+        </div>
+      </div>
+      <div class="splash-warning">No haremos publicaciones en tu muro sin tu permiso.</div>
+      <div class="splash-footer">
+        <span>Digital Legends</span>
+        <span>© 2012-2021 Digital Legends Entertainment S.L.</span>
+        <span>Karisma Engine</span>
+      </div>
+    </div>
+
+    <div class="hud-top">
+      <div class="currency">
+        <span class="currency-label">Cash</span>
+        <span id="cashValue" class="currency-value">0</span>
+        <button class="plus-btn" type="button">+</button>
+      </div>
+      <div class="currency">
+        <span class="currency-label">Gold</span>
+        <span id="goldValue" class="currency-value">0</span>
+        <button class="plus-btn" type="button">+</button>
+      </div>
+      <div class="rank-card">
+        <div class="rank-icon">↑</div>
+        <div>
+          <div class="rank-title">Rango</div>
+          <div class="rank-level">Nvl. 04</div>
+        </div>
+      </div>
+      <button class="armory-btn" type="button">Arsenal</button>
+    </div>
+
+    <div class="brand-bar">
+      <div class="brand-soldiers"></div>
+      <div class="brand-copy">
+        <span class="brand-mini">THE</span>
+        <span class="brand-main">RESPAWN STRIKE</span>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-avatar">⟳</div>
+      <div class="profile-info">
+        <div class="profile-progress"><span id="xpBar"></span></div>
+        <div class="profile-meta">
+          <span>Kirito.dev</span>
+          <span id="levelLabel">Nvl. 1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-stack">
+      <button class="social-btn" type="button">T</button>
+      <button class="reward-btn" type="button">
+        <span class="reward-play">▶</span>
+        <span>1 oro gratis!</span>
+      </button>
+    </div>
+
+    <div class="menu-stack">
+      <button class="menu-card" data-mode="missions" type="button">
+        <span class="menu-title">Misiones</span>
+        <span class="menu-icon">✦</span>
+      </button>
+      <button class="menu-card" data-mode="multiplayer" type="button">
+        <span class="menu-title">Multijugador</span>
+        <span class="menu-icon">☠</span>
+      </button>
+      <button class="menu-card" data-mode="horde" type="button">
+        <span class="menu-title">Hordas</span>
+        <span class="menu-icon">⚠</span>
+      </button>
+    </div>
+
+    <div id="armoryScreen" class="armory-screen is-hidden">
+      <div class="armory-topbar">
+        <button id="armoryBack" class="armory-back" type="button">←</button>
+        <div class="armory-wallet">
+          <span>0</span>
+          <span class="wallet-stack"></span>
+          <button class="plus-btn" type="button">+</button>
+        </div>
+        <div class="armory-wallet">
+          <span>0</span>
+          <span class="wallet-gold"></span>
+          <button class="plus-btn" type="button">+</button>
+        </div>
+        <div class="armory-info">i</div>
+        <div class="armory-wallet gems">
+          <span>0</span>
+          <span class="wallet-gem"></span>
+        </div>
+      </div>
+
+      <div class="armory-tabs">
+        <button class="armory-tab active" type="button">Armas</button>
+        <button class="armory-tab" type="button">Armaduras</button>
+        <button class="armory-tab" type="button">Cabeza</button>
+        <button class="armory-tab" type="button">Torso</button>
+        <button class="armory-tab" type="button">Piernas</button>
+        <button class="armory-tab" type="button">Dispos.</button>
+      </div>
+
+      <div class="armory-profile">
+        <div class="profile-avatar">⟳</div>
+        <div class="profile-info">
+          <div class="profile-progress"><span></span></div>
+          <div class="profile-meta">
+            <span>Kirito.dev</span>
+            <span>Nvl. 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="weaponViewport" class="weapon-scroll-viewport">
+        <section id="weaponPanel" class="weapon-panel weapon-novice">
+          <div class="weapon-title">
+            <span id="weaponName">Ametralladora de novato</span>
+            <span id="weaponKind" class="weapon-kind">▰</span>
+          </div>
+          <div class="weapon-card-body">
+            <div id="weaponIllustration" class="weapon-illustration smg">
+              <div class="weapon-stock"></div>
+              <div class="weapon-main"></div>
+              <div class="weapon-barrel"></div>
+              <div class="weapon-grip"></div>
+              <div class="weapon-mag"></div>
+            </div>
+            <div id="weaponStats" class="weapon-stats">
+              <div><span>Dano</span><b></b><b class="off"></b><b class="off"></b><b class="off"></b></div>
+              <div><span>Alcance</span><b></b><b></b><b class="off"></b><b class="off"></b></div>
+              <div><span>Precision</span><b></b><b></b><b class="off"></b><b class="off"></b></div>
+              <div><span>Agilidad</span><b></b><b></b><b></b><b class="off"></b></div>
+            </div>
+          </div>
+          <div class="weapon-actions">
+            <div id="weaponCost" class="weapon-cost is-hidden">
+              <span>Nvl.01</span>
+              <strong>1</strong>
+              <span class="wallet-stack"></span>
+            </div>
+            <button id="weaponAction" type="button">Equipado</button>
+            <button id="weaponPreview" class="weapon-preview is-hidden" type="button">◉</button>
+          </div>
+        </section>
+      </div>
+
+      <section id="weaponList" class="weapon-list">
+        <button class="weapon-list-item active" data-weapon="novice" type="button">
+          <span>Ametralladora de novato</span>
+          <em>▰</em>
+        </button>
+        <button class="weapon-list-item" data-weapon="shotgun" type="button">
+          <span>Escopeta</span>
+          <em>▰</em>
+        </button>
+        <button class="weapon-list-item" data-weapon="double-shotgun" type="button">
+          <span>Escopeta de canon doble</span>
+          <em>▰</em>
+        </button>
+      </section>
+    </div>
+
+    <div id="missionsScreen" class="missions-screen is-hidden">
+      <div class="missions-topbar">
+        <button id="missionsBack" class="armory-back" type="button">←</button>
+        <div class="armory-wallet">
+          <span>0</span>
+          <span class="wallet-stack"></span>
+          <button class="plus-btn" type="button">+</button>
+        </div>
+        <div class="armory-wallet">
+          <span>0</span>
+          <span class="wallet-gold"></span>
+          <button class="plus-btn" type="button">+</button>
+        </div>
+        <div class="mission-rank-lock">
+          <span>↑</span>
+          <strong>Nvl.04</strong>
+        </div>
+        <button class="mission-weapon-shortcut" type="button">▰</button>
+      </div>
+
+      <div class="missions-summary">
+        <span>Completa 5 misiones y gana 5</span>
+        <span class="wallet-gold"></span>
+        <strong>0 / 5</strong>
+      </div>
+
+      <div class="missions-profile">
+        <div class="profile-avatar">⟳</div>
+        <div class="profile-info">
+          <div class="profile-progress"><span></span></div>
+          <div class="profile-meta">
+            <span>Kirito.dev</span>
+            <span>Nvl. 1</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="mission-list">
+        <article class="mission-card active">
+          <div class="mission-title">
+            <span>Recien licenciado</span>
+            <strong>0 / 3</strong>
+          </div>
+          <div class="mission-body">
+            <div class="mission-icon skull">☠</div>
+            <p>Mata a 3 enemigos.</p>
+          </div>
+          <div class="mission-rewards">
+            <span>+250 <i class="wallet-stack"></i></span>
+            <span>+240 XP</span>
+            <button type="button">Saltar</button>
+          </div>
+        </article>
+        <article class="mission-card">
+          <div class="mission-title">
+            <span>Tiempo limite 1</span>
+            <strong>0 / 3</strong>
+          </div>
+          <div class="mission-body">
+            <div class="mission-icon timer">◷</div>
+            <p>Mata a 3 enemigos en menos de 2 minutos.</p>
+          </div>
+          <div class="mission-rewards">
+            <span>+250 <i class="wallet-stack"></i></span>
+            <span>+320 XP</span>
+            <button type="button">Saltar</button>
+          </div>
+        </article>
+        <article class="mission-card">
+          <div class="mission-title">
+            <span>Coleccionista 1</span>
+            <strong>0 / 5</strong>
+          </div>
+          <div class="mission-body">
+            <div class="mission-icon medal">◉</div>
+            <p>Recoge 5 medallas.</p>
+          </div>
+          <div class="mission-rewards">
+            <span>+250 <i class="wallet-stack"></i></span>
+            <span>+260 XP</span>
+            <button type="button">Saltar</button>
+          </div>
+        </article>
+      </section>
+
+      <button id="missionPlay" class="mission-play" type="button">Jugar</button>
+
+      <div id="missionTutorial" class="mission-tutorial is-hidden">
+        <div class="mission-help">
+          Completa estas misiones<br>
+          mientras juegas para<br>
+          conseguir mas Cash y XP.
+        </div>
+      </div>
+    </div>
+
+    <div id="mapScreen" class="map-screen is-hidden">
+      <div class="map-topbar">
+        <button id="mapBack" class="armory-back" type="button">←</button>
+        <div class="armory-wallet">
+          <span>0</span>
+          <span class="wallet-stack"></span>
+          <button class="plus-btn" type="button">+</button>
+        </div>
+        <div class="armory-wallet">
+          <span>0</span>
+          <span class="wallet-gold"></span>
+          <button class="plus-btn" type="button">+</button>
+        </div>
+        <div class="mission-rank-lock">
+          <span>↑</span>
+          <strong>Nvl.04</strong>
+        </div>
+        <button class="mission-weapon-shortcut" type="button">▰</button>
+      </div>
+
+      <div class="map-title">Selecciona mapa</div>
+      <div class="map-carousel">
+        <button id="mapCard" class="map-card" type="button">
+          <div class="map-art">
+            <div class="map-sky"></div>
+            <div class="map-building building-left"></div>
+            <div class="map-building building-right"></div>
+            <div class="map-arch arch-a"></div>
+            <div class="map-arch arch-b"></div>
+            <div class="map-fountain"></div>
+            <div class="map-crates"></div>
+            <div class="map-play-icon">▶</div>
+          </div>
+          <div class="map-name">Ciudad de la arena</div>
+        </button>
+        <div class="map-card locked">
+          <div class="map-art factory"></div>
+          <div class="map-lock">🔒 Nvl. 5</div>
+        </div>
+      </div>
+      <p class="map-description">Rápido y pequeño. Acción a raudales 100% garantizada.</p>
+    </div>
+
+    <div id="crosshair" class="crosshair hidden"></div>
+    <div id="toast" class="toast">Click para disparar</div>
+  </div>
+
+</body>
+</html>
